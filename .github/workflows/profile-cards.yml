@@ -23,7 +23,7 @@ jobs:
         uses: stats-organization/github-readme-stats-action@e867442cca6115477f84d4b8c37dc6f340df6dbe # v2.1.1
         with:
           card: stats
-          options: username=${{ github.repository_owner }}&show_icons=true&count_private=true&hide_border=true&theme=default
+          options: username=${{ github.repository_owner }}&show_icons=true&count_private=true&hide_border=true&disable_animations=true&theme=default
           path: profile/stats-light.svg
           token: ${{ secrets.GITHUB_TOKEN }}
           fail_on_error: true
@@ -32,7 +32,7 @@ jobs:
         uses: stats-organization/github-readme-stats-action@e867442cca6115477f84d4b8c37dc6f340df6dbe # v2.1.1
         with:
           card: stats
-          options: username=${{ github.repository_owner }}&show_icons=true&count_private=true&hide_border=true&theme=github_dark
+          options: username=${{ github.repository_owner }}&show_icons=true&count_private=true&hide_border=true&disable_animations=true&theme=github_dark
           path: profile/stats-dark.svg
           token: ${{ secrets.GITHUB_TOKEN }}
           fail_on_error: true
