@@ -5,6 +5,8 @@ on:
     - cron: "17 4 * * *"
   workflow_dispatch:
   push:
+    branches:
+      - master
     paths:
       - .github/workflows/profile-cards.yml
 
@@ -19,7 +21,25 @@ jobs:
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
+      # The stats API fails intermittently, and a `uses:` step cannot retry
+      # itself, so each card gets one more attempt after a pause.
       - name: Generate stats card (light)
+        id: light
+        continue-on-error: true
+        uses: stats-organization/github-readme-stats-action@e867442cca6115477f84d4b8c37dc6f340df6dbe # v2.1.1
+        with:
+          card: stats
+          options: username=${{ github.repository_owner }}&show_icons=true&show=contributions&hide=commits&hide_rank=true&hide_border=true&disable_animations=true&theme=default
+          path: profile/stats-light.svg
+          token: ${{ secrets.GITHUB_TOKEN }}
+          fail_on_error: true
+
+      - name: Wait before retrying stats card (light)
+        if: steps.light.outcome == 'failure'
+        run: sleep 60
+
+      - name: Retry stats card (light)
+        if: steps.light.outcome == 'failure'
         uses: stats-organization/github-readme-stats-action@e867442cca6115477f84d4b8c37dc6f340df6dbe # v2.1.1
         with:
           card: stats
@@ -29,6 +49,22 @@ jobs:
           fail_on_error: true
 
       - name: Generate stats card (dark)
+        id: dark
+        continue-on-error: true
+        uses: stats-organization/github-readme-stats-action@e867442cca6115477f84d4b8c37dc6f340df6dbe # v2.1.1
+        with:
+          card: stats
+          options: username=${{ github.repository_owner }}&show_icons=true&show=contributions&hide=commits&hide_rank=true&hide_border=true&disable_animations=true&theme=github_dark
+          path: profile/stats-dark.svg
+          token: ${{ secrets.GITHUB_TOKEN }}
+          fail_on_error: true
+
+      - name: Wait before retrying stats card (dark)
+        if: steps.dark.outcome == 'failure'
+        run: sleep 60
+
+      - name: Retry stats card (dark)
+        if: steps.dark.outcome == 'failure'
         uses: stats-organization/github-readme-stats-action@e867442cca6115477f84d4b8c37dc6f340df6dbe # v2.1.1
         with:
           card: stats
